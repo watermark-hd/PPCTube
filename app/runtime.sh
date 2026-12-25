@@ -4,10 +4,10 @@
 set -e
 cd "$(dirname "$0")"
 PY=${PYTHON_HOME:-$HOME/Applications/apython312}
-YT=${YTDLP_SITE:-$HOME/ppcyt/ytnew/lib/python3.12/site-packages}
-QJS=${QJS:-$HOME/ppcyt/qjs}
+YT=${YTDLP_SITE:-$HOME/Developer/PPCTube/ytnew/lib/python3.12/site-packages}
+QJS=${QJS:-$HOME/Developer/PPCTube/qjs}
 CERT=${CERT:-/usr/local/etc/openssl@3/cert.pem}
-FFSRC=${FFSRC:-$HOME/ppcyt/src/ffmpeg-4.4.5}
+FFSRC=${FFSRC:-$HOME/Developer/PPCTube/src/ffmpeg-4.4.5}
 OUT=build/runtime
 rm -rf "$OUT"
 mkdir -p "$OUT/python/bin" "$OUT/python/lib/python3.12/site-packages" "$OUT/Licenses"

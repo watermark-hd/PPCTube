@@ -28,7 +28,7 @@ PowerPC Mac（Mac OS X 10.4 Tiger）向けの軽いYouTubeプレーヤーです�
 - Mac OS X 10.4 Tiger. Leopard is untested.
 - Internet connection
 
-Tested on an iBook G4 1.2 GHz. An earlier version (0.2) was also tested on a PowerBook G4.
+Tested on an iBook G4 1.2 GHz and a PowerBook G4.
 
 ## How to use
 

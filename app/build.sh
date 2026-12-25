@@ -1,11 +1,11 @@
 #!/bin/sh
 # Tiger上でPPCTube.appを組み立てる
 #   画面側  : 標準のgcc 4.0と10.4u SDK
-#   再生部品: gcc 14と、~/ppcyt/src/ffdec にビルド済みのFFmpeg 4.4.5
+#   再生部品: gcc 14と、~/Developer/PPCTube/src/ffdec にビルド済みのFFmpeg 4.4.5
 set -e
 cd "$(dirname "$0")"
 SDK=/Developer/SDKs/MacOSX10.4u.sdk
-FF=${FFDEC:-$HOME/ppcyt/src/ffdec}
+FF=${FFDEC:-$HOME/Developer/PPCTube/src/ffdec}
 GCC14=/usr/local/bin/gcc-14
 APP=build/PPCTube.app
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
