@@ -1,0 +1,42 @@
+PPCTube 0.5
+
+A lightweight YouTube player for PowerPC Macs.
+
+Requirements
+- G4 or later processor
+- Mac OS X 10.4 Tiger (developed and tested on 10.4.11, iBook G4 1.2 GHz)
+- Internet connection
+Nothing else to install. QuickTime Pro, VLC and Python are not needed.
+
+How to use
+1. Drag PPCTube to your Applications folder and open it.
+2. Type something in the search field and press Return.
+3. Double-click a video to play it.
+Use the + button to bookmark a video or its channel.
+If your Mac runs hot, choose "240p Low Power".
+
+The first video can take up to 2 minutes to start. After that it is usually
+about 20 seconds. This also happens when YouTube updates its player.
+
+If videos stop playing
+YouTube changes from time to time. When a video fails, PPCTube checks for newer
+YouTube components (yt-dlp) and offers to install them. You can also choose
+PPCTube menu > Update YouTube Components. If something goes wrong, choose
+Revert to Built-in Components.
+
+Your searches, history and bookmarks stay on your Mac:
+~/Library/Application Support/PPCTube
+
+PPCTube is not affiliated with or endorsed by YouTube or Google.
+Released under the MIT License. For the licenses of the included software, see
+PPCTube menu > Licenses.
+
+Developer: watermark_hd
+https://oldmac.policy-log.jp/
+
+--------------------------------------------------
+
+PowerPC Mac用の軽いYouTubeプレーヤーです。G4以降とMac OS X 10.4 Tigerが必要です。
+「アプリケーション」フォルダにコピーして開き、検索してダブルクリックで再生します。
+最初の1本は、始まるまで2分ほどかかることがあります。
+再生できなくなったときは、PPCTubeメニューの「YouTubeを読み取る部品を更新…」を選んでください。

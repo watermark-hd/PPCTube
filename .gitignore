@@ -1,0 +1,6 @@
+.DS_Store
+.claude/
+__pycache__/
+# 組み立てたものと配布物（配布物はReleasesに置く）
+app/build/
+dist/

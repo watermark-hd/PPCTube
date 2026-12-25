@@ -1,0 +1,28 @@
+Building PPCTube
+================
+
+Build on a PowerPC Mac running Mac OS X 10.4 with:
+- Xcode 2.5 (gcc 4.0 and the 10.4u SDK)
+- Tigerbrew packages: gcc (14), make (4.x, as "gmake")
+- Python 3.12 for PowerPC, relocatable (default: ~/Applications/apython312)
+- yt-dlp and the matching yt-dlp-ejs, e.g. in a virtual environment
+
+Third-party sources used for the released app are in "third-party":
+- ffmpeg-4.4.5.tar.xz    unmodified, from https://ffmpeg.org/releases/
+- quickjs-2026-06-04.tar.xz    unmodified, from https://bellard.org/quickjs/
+  (tiger_compat.h is added on the command line)
+
+Steps
+1. bash ffmpeg.sh <ffmpeg source folder> <output folder>
+   The output folder must sit next to a folder named ffmpeg-4.4.5.
+2. bash quickjs.sh <quickjs source folder>
+3. FFSRC=<ffmpeg source> QJS=<qjs file> PYTHON_HOME=<python folder> \
+   YTDLP_SITE=<site-packages with yt_dlp and yt_dlp_ejs> \
+   CERT=<cert.pem with CA certificates> bash runtime.sh
+4. FFDEC=<ffmpeg output folder> sh build.sh     -> build/PPCTube.app
+5. bash dmg.sh                                  -> build/PPCTube-<version>.dmg
+
+To use your own FFmpeg build (LGPL), repeat steps 1 and 4 with your sources.
+
+icon.py draws PPCTube.icns on a modern Mac (needs Pillow).
+Comments in the source code are in Japanese.
