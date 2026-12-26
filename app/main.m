@@ -309,6 +309,7 @@ enum { TAB_RESULTS, TAB_SEARCHES, TAB_HISTORY, TAB_BOOKMARKS, TAB_COUNT };
     NSSlider *seekBar, *volumeBar;
     NSTextField *timeLabel;
     NSPopUpButton *qualityMenu;
+    NSString *playNote;         /* 選んだ画質で再生できないときの案内（通常はnil） */
     NSButton *fullScreenButton;
     NSSplitView *split;
     NSView *listPane, *moviePane;
@@ -394,6 +395,7 @@ enum { TAB_RESULTS, TAB_SEARCHES, TAB_HISTORY, TAB_BOOKMARKS, TAB_COUNT };
 - (void)openSelected:(id)sender;
 - (void)playSelected:(id)sender;
 - (NSString *)quality;
+- (NSString *)qualityNote:(NSURL *)url;
 - (void)togglePlay:(id)sender;
 - (void)changeVolume:(id)sender;
 - (void)seek:(id)sender;
@@ -1156,7 +1158,17 @@ enum { TAB_RESULTS, TAB_SEARCHES, TAB_HISTORY, TAB_BOOKMARKS, TAB_COUNT };
 
 - (NSString *)quality
 {
-    return [qualityMenu indexOfSelectedItem] == 1 ? @"240" : @"360";
+    return [NSString stringWithFormat:@"%d", [[qualityMenu selectedItem] tag]];
+}
+
+/* 選んだ画質が動画になく、低い画質で再生するときの案内。なければnil */
+- (NSString *)qualityNote:(NSURL *)url
+{
+    /* URLの形は「動画ID.形式の番号.mp4」 */
+    int format = [[[[url path] stringByDeletingPathExtension] pathExtension] intValue];
+    int actual = format == 136 ? 720 : format == 135 ? 480 : format == 133 ? 240 : 360;
+    if (actual >= [[self quality] intValue]) return nil;
+    return [NSString stringWithFormat:J("この動画には%@pがないため、%dpで再生しています"), [self quality], actual];
 }
 
 - (void)requestPlay
@@ -1195,6 +1207,8 @@ enum { TAB_RESULTS, TAB_SEARCHES, TAB_HISTORY, TAB_BOOKMARKS, TAB_COUNT };
         return;
     }
     if (resumePaused) player_set_paused(player, 1);
+    [playNote release];
+    playNote = [[self qualityNote:url] retain];
     [self setStatus:J("読み込んでいます…") busy:YES];
     [[movieView window] makeFirstResponder:movieView];
     playTimer = [NSTimer timerWithTimeInterval:1.0 / 60 target:self
@@ -1306,7 +1320,7 @@ enum { TAB_RESULTS, TAB_SEARCHES, TAB_HISTORY, TAB_BOOKMARKS, TAB_COUNT };
             [self setStatus:J("読み込んでいます…") busy:YES];
         } else if (state == PLAYER_READY) {
             if (!player_paused(player)) [self startAudio];
-            [self setStatus:J("スペースキー：一時停止　左右の矢印キー：10秒移動　F：全画面") busy:NO];
+            [self setStatus:playNote ? playNote : J("スペースキー：一時停止　左右の矢印キー：10秒移動　F：全画面") busy:NO];
             if (autotest && !logTimer)
                 logTimer = [NSTimer scheduledTimerWithTimeInterval:10 target:self
                     selector:@selector(logPosition:) userInfo:nil repeats:YES];
@@ -1652,9 +1666,16 @@ enum { TAB_RESULTS, TAB_SEARCHES, TAB_HISTORY, TAB_BOOKMARKS, TAB_COUNT };
 
     qualityMenu = [[NSPopUpButton alloc] initWithFrame:NSMakeRect(right - 238, 5, 136, 26) pullsDown:NO];
     [qualityMenu setAutoresizingMask:NSViewMinXMargin];
+    [qualityMenu addItemWithTitle:J("720p G5向け")];
+    [[qualityMenu lastItem] setTag:720];
+    [qualityMenu addItemWithTitle:J("480p 高画質")];
+    [[qualityMenu lastItem] setTag:480];
     [qualityMenu addItemWithTitle:J("360p 標準")];
+    [[qualityMenu lastItem] setTag:360];
     [qualityMenu addItemWithTitle:J("240p 省エネ")];
-    if ([[defaults stringForKey:@"quality"] isEqualToString:@"240"]) [qualityMenu selectItemAtIndex:1];
+    [[qualityMenu lastItem] setTag:240];
+    int saved = [qualityMenu indexOfItemWithTag:[[defaults objectForKey:@"quality"] intValue]];
+    [qualityMenu selectItemAtIndex:saved >= 0 ? saved : [qualityMenu indexOfItemWithTag:360]];
     currentQuality = [[self quality] copy];
     [qualityMenu setTarget:self];
     [qualityMenu setAction:@selector(changeQuality:)];

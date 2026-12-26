@@ -1,5 +1,8 @@
 /* 英語の文言。左はmain.mにある日本語で、日本語版はbuild.shがこのファイルの左側から作る */
 "240p 省エネ" = "240p Low Power";
+"720p G5向け" = "720p for G5";
+"480p 高画質" = "480p High";
+"この動画には%@pがないため、%dpで再生しています" = "This video isn't available in %@p, so it's playing in %dp";
 "360p 標準" = "360p Standard";
 "PPCTubeについて" = "About PPCTube";
 "PPCTubeを終了" = "Quit PPCTube";

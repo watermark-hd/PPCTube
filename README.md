@@ -9,14 +9,14 @@ PowerPC Mac（Mac OS X 10.4 Tiger）向けの軽いYouTubeプレーヤーです�
 ## Download
 
 - https://github.com/watermark-hd/PPCTube/releases/latest
-- On AquaFox or other old browsers, use this lighter page: https://github.com/watermark-hd/PPCTube/releases/expanded_assets/v0.5
+- On AquaFox or other old browsers, use this lighter page: https://github.com/watermark-hd/PPCTube/releases/expanded_assets/v0.6
 
-`PPCTube-0.5.dmg` is the app. `PPCTube-0.5-src.tar.gz` is the source, including the FFmpeg and QuickJS sources used to build it.
+`PPCTube-0.6.dmg` is the app. `PPCTube-0.6-src.tar.gz` is the source, including the FFmpeg and QuickJS sources used to build it.
 
 ## Features
 
 - Search, 10 videos at a time, with thumbnails
-- 360p playback, or 240p to keep your Mac cooler
+- 360p playback, 480p and 720p for faster Macs, or 240p to keep your Mac cooler
 - Full screen, seeking, volume
 - Search history, viewing history, and bookmarks for videos and channels (kept on your Mac only, no Google account)
 - English and Japanese
@@ -28,7 +28,7 @@ PowerPC Mac（Mac OS X 10.4 Tiger）向けの軽いYouTubeプレーヤーです�
 - Mac OS X 10.4 Tiger. Leopard is untested.
 - Internet connection
 
-Tested on an iBook G4 1.2 GHz and a PowerBook G4.
+Tested on an iBook G4 1.2 GHz, a PowerBook G4 (version 0.5) and an iMac G5 1.8 GHz. 720p is meant for a G5; on the iBook G4 it uses all of the CPU, so 480p is a better choice there.
 
 ## How to use
 
@@ -54,10 +54,10 @@ See [app/BUILDING.txt](app/BUILDING.txt) for build steps. Comments in the source
 
 ## 日本語
 
-検索、再生（360pと省エネの240p）、全画面、検索履歴、視聴履歴、動画とチャンネルのブックマークに対応しています。必要な部品はすべて内蔵しているので、ほかに入れるものはありません。Googleアカウントは使わず、履歴とブックマークはMacの中だけに保存します。
+検索、再生（標準の360p、高画質の480pと720p、省エネの240p）、全画面、検索履歴、視聴履歴、動画とチャンネルのブックマークに対応しています。必要な部品はすべて内蔵しているので、ほかに入れるものはありません。Googleアカウントは使わず、履歴とブックマークはMacの中だけに保存します。
 
-- **ダウンロード**：[Releases](https://github.com/watermark-hd/PPCTube/releases/latest)から`PPCTube-0.5.dmg`を選びます。
-- **必要な環境**：G4以降のプロセッサ、Mac OS X 10.4 Tiger、インターネット接続（Leopardは未確認）
+- **ダウンロード**：[Releases](https://github.com/watermark-hd/PPCTube/releases/latest)から`PPCTube-0.6.dmg`を選びます。
+- **必要な環境**：G4以降のプロセッサ、Mac OS X 10.4 Tiger、インターネット接続（Leopardは未確認）。720pはG5向けで、G4では480pまでがおすすめです
 - **使い方**：「アプリケーション」フォルダにコピーして開き、検索して、動画をダブルクリックします。
 - **最初の1本**：始まるまで2分ほどかかることがあります。2本目からは20秒ほどです。
 - **再生できなくなったら**：PPCTubeメニューの「YouTubeを読み取る部品を更新…」を選んでください。再生に失敗したときは、自動でも新しい版を調べて案内します。
